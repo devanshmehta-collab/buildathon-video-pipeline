@@ -1,20 +1,36 @@
-# Build-a-thon: AI short-video pipeline
+# Founder Lingo: an AI page that explains one startup word a day
 
-One command in, one short 1080x1920 video out: topic -> script -> voice -> visuals -> captions -> MP4.
+**Niche:** one startup term per day, explained in ~30 seconds for first-time founders.
+**Pipeline:** topic in, finished 1080x1920 short video out. One command.
 
-## Status
-Scaffold only. Pipeline is being built.
-
-## Setup
-1. Install Python 3.10+ and ffmpeg.
-2. `pip install -r requirements.txt`
-3. Copy `.env.example` to `.env` and add your keys (`.env` is gitignored).
-
-## Run
 ```
-python make.py "your topic"
+topic -> script -> voice -> visuals -> captions -> music + render -> output/<word>.mp4
 ```
-Output lands in `output/<slug>.mp4`.
 
-## Pipeline
-`script` -> `voice` -> `visuals` -> `captions` -> `render`
+## Run it
+Requires Node 18+. No system ffmpeg needed (bundled via `ffmpeg-static`).
+
+```
+npm install
+node make.js               # word of the day from the built-in bank
+node make.js Runway        # a specific word
+node make.js "cap table"   # any topic (needs ANTHROPIC_API_KEY)
+```
+Result: `output/<word>.mp4`. Committed example: [`output/runway.mp4`](output/runway.mp4).
+
+## Keys (all optional; kept in `.env`, which is gitignored)
+Copy `.env.example` to `.env`.
+
+| Key | Effect |
+|---|---|
+| `PEXELS_API_KEY` | Real stock footage per line. Without it, animated gradient backgrounds. |
+| `ANTHROPIC_API_KEY` | LLM writes the script for any topic. Without it, a hand-written word bank is used. |
+
+Voice uses free Microsoft Edge TTS (no key). It sometimes rate-limits (HTTP 429); the code retries automatically, so a run can take 1-2 minutes.
+
+## How it works
+- `pipeline/script.js`: hook, 4 plain-spoken lines, CTA. Hook in the first 2 seconds, one idea, a concrete example.
+- `pipeline/voice.js`: `en-IN` neural voice, one clip per script part, with word-level timings.
+- `pipeline/visuals.js`: one 9:16 segment per part (Pexels clip cropped to 1080x1920, or generated gradient).
+- `pipeline/captions.js`: big burned-in captions, 3 words at a time, current word highlighted, plus a page tag.
+- `pipeline/render.js`: concatenates segments, burns captions, mixes in an original generated ambient pad under the voice (no copyrighted music).

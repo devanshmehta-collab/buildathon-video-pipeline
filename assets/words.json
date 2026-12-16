@@ -1,0 +1,26 @@
+[
+ {"word":"Runway","hook":"Runway is the startup word that decides if you survive.","lines":[
+  {"text":"Runway is how many months your startup can live before the cash hits zero.","keyword":"airplane runway"},
+  {"text":"Take your bank balance and divide it by your monthly burn.","keyword":"calculator money"},
+  {"text":"Two hundred thousand in the bank and ten thousand burned a month means twenty months of runway.","keyword":"coins cash"},
+  {"text":"Investors want to see at least eighteen months before they feel safe.","keyword":"business meeting"}],
+  "cta":"Follow for one founder word every day."},
+ {"word":"Burn Rate","hook":"Burn rate is the number that quietly kills startups.","lines":[
+  {"text":"Burn rate is how much cash your startup spends every single month.","keyword":"money fire"},
+  {"text":"Salaries, rent, software and ads all count toward it.","keyword":"office desk laptop"},
+  {"text":"Gross burn is everything you spend. Net burn is what you spend minus what you earn.","keyword":"finance chart"},
+  {"text":"Watch net burn, because that is what actually drains the bank.","keyword":"bank vault"}],
+  "cta":"Follow for one founder word every day."},
+ {"word":"Pivot","hook":"A pivot is not failure. It is a smarter second attempt.","lines":[
+  {"text":"A pivot is when a startup changes direction but keeps what it has learned.","keyword":"road turn"},
+  {"text":"Instagram began as a check in app called Burbn.","keyword":"smartphone social media"},
+  {"text":"The founders noticed people only loved the photo feature, so they cut everything else.","keyword":"photographer camera"},
+  {"text":"That one pivot became a billion dollar company.","keyword":"success celebration"}],
+  "cta":"Follow for one founder word every day."},
+ {"word":"MVP","hook":"Your first product should embarrass you a little.","lines":[
+  {"text":"MVP means minimum viable product, the smallest thing that tests your idea.","keyword":"prototype building"},
+  {"text":"Not a perfect app. Just enough for a real customer to try.","keyword":"person using phone"},
+  {"text":"Dropbox started as a simple explainer video before any real product existed.","keyword":"video editing"},
+  {"text":"Build small, learn fast, then improve.","keyword":"startup team"}],
+  "cta":"Follow for one founder word every day."}
+]
