@@ -7,6 +7,9 @@ const t = s => {
 };
 
 // words: [{text,start,end}] on the final timeline. Shows 3-word chunks, current word highlighted.
+export const FONT = process.platform === 'win32' ? 'Arial' : 'Liberation Sans';
+export const FONTS_DIR = process.platform === 'win32' ? 'C\\\\:/Windows/Fonts' : '/usr/share/fonts/truetype/liberation';
+
 export function buildASS(words, tag, total) {
   const head = `[Script Info]
 ScriptType: v4.00+
@@ -16,8 +19,8 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Cap,Arial,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,9,3,5,60,60,0,1
-Style: Tag,Arial,52,&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,4,0,1,5,0,8,60,60,150,1
+Style: Cap,${FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,9,3,5,60,60,0,1
+Style: Tag,${FONT},52,&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,4,0,1,5,0,8,60,60,150,1
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text

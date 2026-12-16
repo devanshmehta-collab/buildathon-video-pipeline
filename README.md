@@ -34,3 +34,8 @@ Voice uses free Microsoft Edge TTS (no key). It sometimes rate-limits (HTTP 429)
 - `pipeline/visuals.js`: one 9:16 segment per part (Pexels clip cropped to 1080x1920, or generated gradient).
 - `pipeline/captions.js`: big burned-in captions, 3 words at a time, current word highlighted, plus a page tag.
 - `pipeline/render.js`: concatenates segments, burns captions, mixes in an original generated ambient pad under the voice (no copyrighted music).
+
+## Daily schedule
+`.github/workflows/daily.yml` runs `node make.js` every day at 08:00 IST (and on demand from the Actions tab), then commits the new MP4 to `output/`.
+Add `PEXELS_API_KEY` (and optionally `ANTHROPIC_API_KEY`) under Settings > Secrets and variables > Actions. It also runs without them.
+Locally, a Windows Task Scheduler entry running `node make.js` in this folder does the same.
