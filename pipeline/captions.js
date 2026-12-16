@@ -15,11 +15,11 @@ export function buildASS(words, tag, total) {
 ScriptType: v4.00+
 PlayResX: ${W}
 PlayResY: ${H}
-WrapStyle: 2
+WrapStyle: 0
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Cap,${FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,9,3,5,60,60,0,1
+Style: Cap,${FONT},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,9,3,5,60,60,0,1
 Style: Tag,${FONT},52,&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,-1,0,0,0,100,100,4,0,1,5,0,8,60,60,150,1
 
 [Events]
@@ -30,7 +30,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
   let cur = [];
   for (const w of words) {
     cur.push(w);
-    if (cur.length === 3 || /[.!?,]$/.test(w.text)) { chunks.push(cur); cur = []; }
+    if (cur.length === 3 || cur.map(x => x.text).join(' ').length > 13 || /[.!?,]$/.test(w.text)) { chunks.push(cur); cur = []; }
   }
   if (cur.length) chunks.push(cur);
   for (const ch of chunks) {
